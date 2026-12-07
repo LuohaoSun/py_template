@@ -5,7 +5,7 @@ My awesome project description.
 ## Features
 
 - **⚡️ Modern Tooling**: `uv` for fast dependency management.
-- **🛡️ Code Quality**: `ruff` (lint/format), `pyright` (types), and `pre-commit` hooks.
+- **🛡️ Code Quality**: `ruff` (lint/format), `pyright` (types), `prettier` (markdown), and `pre-commit` hooks.
 - **🐳 Docker Optimized**: Multi-stage builds, cache mounts, and cross-platform support.
 - **✨ Dev Experience**: Ready-to-use `dev` container with code-server.
 - **🤖 Agent Friendly**: `AGENTS.md` conventions, on-demand skills, decision notes, and a one-PR-one-worktree workflow.
@@ -22,6 +22,7 @@ make init NAME=your-project-name PKG=your_package_name
 ```
 
 This command will:
+
 - Rename `src/my_lib` to `src/your_package_name`.
 - Update project metadata in `pyproject.toml`.
 - Install dependencies and pre-commit hooks.

@@ -19,6 +19,7 @@
 - 使用 `uv` 管理依赖；运行脚本用 `uv run ...`，而非 `python ...`。
 - 安装依赖用 `uv sync --all-extras`；日常开发可用 `uv sync --group dev`。
 - 使用 Ruff 格式化与 lint：`uv run ruff check . --fix`、`uv run ruff format .`；类型检查用 `uv run pyright`。
+- Markdown 由 pre-commit 的 prettier 钩子统一格式（配置见 `.prettierrc.yaml`），不手工对齐表格；钩子改写文件后需重新 `git add`。
 - Python 3.12+；使用类型注解与 Google 风格 docstring。
 
 ## 测试范围
