@@ -13,7 +13,7 @@ description: Use before creating, updating, or merging a pull request, and after
 
 ## 0. 一个 PR 一个工作区
 
-开始改动前就建好，不要等到提 PR：
+何时建、主工作区的限制见根 `AGENTS.md`「Git 与 Pull Request」；建法：
 
 ```bash
 git fetch origin main
