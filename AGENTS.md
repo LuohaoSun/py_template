@@ -33,11 +33,13 @@
 
 ## Git 与 Pull Request
 
+IMPORTANT: **禁止在主工作区创建任何被 git 跟踪的更改**：凡是 `git status` 看得见的新增、修改、删除都不允许，也不在其中提交。主工作区指 `git worktree list` 的第一项；会话从主工作区启动时同样适用。被 `.gitignore` 忽略的运行产物不受此限。
+
+- **开始改动前就建好 worktree，不要等到提 PR**：一个 PR 对应一个独立 worktree 和一个临时分支，改第一个文件之前先建（建法见 `.agents/skills/pre-pr-checks/SKILL.md` 第 0 步）；建好后读写文件、跑命令都改用新工作区的路径；不在同一工作区里切分支处理多个 PR。
 - 所有合并通过 pull request；除 PR 流程外，不要直接合并到 `main`。
 - 提交信息遵循 Conventional Commits。
 - 创建、更新或合并 pull request 前，按 `.agents/skills/pre-pr-checks/SKILL.md` 执行。
 - **合并前必须重新 `git fetch` 并 `rebase` 目标分支**：PR 开着期间目标分支会前进，创建 PR 时同步过不算数；落后就先 rebase 再合并。
-- 一个 PR 对应一个独立 worktree 和一个临时分支；不在同一工作区里切分支处理多个 PR。
 - PR 合并后，若该工作区与分支不再使用，立即清理 worktree、本地分支和远端临时分支；判据与命令见 `pre-pr-checks` 的「合并后清理」。
 - 长期分支只有 `main`，不适用清理；项目另有长期分支时在此追加。从未开过 PR 的分支（如实验分支）同样不适用。
 
